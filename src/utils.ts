@@ -2,21 +2,9 @@ import fs from 'fs'
 import path from 'path'
 import needle from 'needle'
 const urlBase = 'https://www.tvtime.com'
-let credFile = path.join(__dirname, 'access.json')
-let exist = fs.existsSync(credFile)
-    ? null
-    : fs.writeFileSync(
-          credFile,
-          JSON.stringify({
-              symfony: '',
-              tvstRemember: '',
-              user: 0
-          }),
-          'utf8'
-      )
 
 export function getCookies() {
-    const setting = require(credFile)
+    const setting = require(path.join('../',__dirname, 'access.json'))
     let cookies
     if (setting.tvstRemember.length > 0) {
         cookies = {
@@ -28,7 +16,7 @@ export function getCookies() {
 }
 
 export function getUser() {
-    const setting = require(credFile)
+    const setting = require(path.join('../',__dirname, 'access.json'))
     let userId: string | number
     if (setting.user > 0) {
         userId = setting.user
@@ -38,10 +26,10 @@ export function getUser() {
 }
 
 export async function setCookie(callback: any, obj: any, remove = false) {
-    let setting = require(credFile)
+    let setting = require(path.join('../',__dirname, 'access.json'))
     setting = Object.assign(setting, obj)
 
-    await fs.open(credFile, 'w', (err, d) => {
+    await fs.open(path.join('../',__dirname, 'access.json'), 'w', (err, d) => {
         if (err) console.error(err)
 
         fs.write(d, JSON.stringify(setting, null, '\t'), 0, 'utf-8', (err) => {
